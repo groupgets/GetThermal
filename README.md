@@ -1,21 +1,23 @@
 # GetThermal (this software no longer works)
 
-> To capture from PureThermal boards in your own code, see the examples in
-> [purethermal1-uvc-capture](https://github.com/groupgets/purethermal1-uvc-capture).
-
-[![Build Status](https://travis-ci.org/groupgets/GetThermal.svg?branch=master)](https://travis-ci.org/groupgets/GetThermal)
-
 A cross-platform thermal camera viewer application.
 
 ![GetThermal screenshot](https://groupgets-files.s3.amazonaws.com/lepton/getthermal_app.png)
 
-# Supported Platforms
+## Related repositories
+
+- [pylepton](https://github.com/groupgets/pylepton): Python library for capturing images from a FLIR Lepton over SPI, for example on a Raspberry Pi.
+- [LeptonModule](https://github.com/groupgets/LeptonModule): C and C++ examples for reading a FLIR Lepton over SPI on a Raspberry Pi, and breakout board hardware files.
+- [PureThermal-UVC-Capture](https://github.com/groupgets/PureThermal-UVC-Capture): examples for capturing from a PureThermal board over USB in your own code, on Linux, Windows and macOS.
+- [PureThermal-Firmware](https://github.com/groupgets/PureThermal-Firmware): firmware source for PureThermal boards, with firmware releases.
+
+## Supported Platforms
 
 Binaries are available for desktop Linux (x64) and Mac OS platforms; see the Releases tab on GitHub. The Wiki tab has 
 instructions for building on Raspbian. Success has also been reported on NVIDIA Linux for Tegra. Ultimately, any
-platform that runs Qt 5 (5.7 or a later 5.x release) and libusb should function with some effort. Qt 6 is not supported.
+platform that runs Qt 5 (5.7 or a later 5.x release) and libusb should function with some effort.
 
-# Supported Cameras
+## Supported Cameras
 
 GetThermal supports all FLIR Lepton variants used with the USB
 [PureThermal 1](https://groupgets.com/manufacturers/getlab/products/purethermal-1-flir-lepton-smart-i-o-module) or
@@ -24,7 +26,7 @@ including the Radiometric Lepton 2.5 and 3.5
 
 It also supports basic thermal data acquisition from [FLIR Boson](https://groupgets.com/manufacturers/flir/products/boson) 320 and 640.
 
-# Building
+## Building
 
 Prerequisites: You will need `libusb-1.0` and [CMake](http://www.cmake.org/) installed. You will
 also need [Qt 5](https://www.qt.io/download-open-source/) (5.7 or a later 5.x release). Qt 6 is not
@@ -37,12 +39,12 @@ On Debian and Ubuntu, the QML modules GetThermal uses are separate packages:
 `GetThermal` uses a modified version of `libuvc` for camera image download and control. Even if
 you have `libuvc` on your system already, you will have to build the fork.
 
-## Get the source code
+### Get the source code
 
     git clone https://github.com/groupgets/GetThermal
     cd GetThermal
 
-## Get libuvc and build
+### Get libuvc and build
 
 To build the `libuvc` fork, you can run these shell commands:
 
@@ -55,19 +57,19 @@ To build the `libuvc` fork, you can run these shell commands:
     make
     popd
 
-## Build GetThermal
+### Build GetThermal
 
 GetThermal is a Qt qmake project. So all you should have to do now is to fire up Qt Creator, open `GetThermal.pro`
 with a Qt 5 kit, and hit run.
 
-### OSx Qt-Creator build prerequisites
+#### OSx Qt-Creator build prerequisites
 If Qt Creator fails to run the application due to errors with linking the proper ImageIO.framework or libjpeg version, go to Projects -> Run -> Run Environment and edit the DYLD_FRAMEWORK_PATH and DYLD_LIBRARY_PATH by adding
 
         /System/Library/Frameworks/ImageIO.framework/Resources:
 
 to the beginning of the line.
 
-### Via Command Line
+#### Via Command Line
 You can also build from the command line. GetThermal requires a shadow build (a separate build directory):
 
     mkdir build
@@ -75,7 +77,7 @@ You can also build from the command line. GetThermal requires a shadow build (a 
     qmake ../GetThermal.pro   # or the full path to your Qt 5 qmake
     make
 
-## Linux: camera access
+### Linux: camera access
 
 If GetThermal reports `uvc_open: Access denied (-3)`, your user cannot open the camera's USB device.
 Create `/etc/udev/rules.d/99-pt1.rules` containing:
@@ -84,9 +86,14 @@ Create `/etc/udev/rules.d/99-pt1.rules` containing:
 
 Then run `sudo udevadm control --reload-rules` and replug the camera.
 
-# Releases
+## Troubleshooting
 
-This is a work in progress. See the Releases tab in github for OS X and Linux pre-release builds.
+For common problems with PureThermal boards over USB, see the shared
+[compatibility and troubleshooting guide](https://github.com/groupgets/LeptonModule/blob/master/docs/troubleshooting.md) in LeptonModule.
+
+## License
+
+This repository is released under the MIT License, see [`LICENSE`](LICENSE). Some files carry their own copyright headers, such as the FLIR SDKs in `lepton_sdk/` and `boson_sdk/`.
 
 Important Note
 ============
